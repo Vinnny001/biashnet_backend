@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import adminRoutes from "./admin.routes.js";
 import advertsRoutes from "./adverts.routes.js";
 import approvalsRoutes from "./approvals.routes.js";
 import authRoutes from "./auth.routes.js";
@@ -413,6 +414,21 @@ router.use(
 router.use(
   "/notifications",
   notificationsRoutes
+);
+
+
+/*
+=========================================================
+ADMIN
+=========================================================
+
+/api/admin/overview — the admin dashboard's numbers.
+=========================================================
+*/
+
+router.use(
+  "/admin",
+  adminRoutes
 );
 
 
