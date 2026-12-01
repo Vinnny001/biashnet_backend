@@ -44,18 +44,32 @@ export async function sendPasswordResetEmail(to, link) {
   });
 }
 
-export async function sendOtpEmail(to, code) {
+/*
+ * Names for the accounts that sign in with a code. One person can hold
+ * several, so the email says which one the code opens — a code they
+ * didn't expect for their Admin account is worth noticing.
+ */
+const OTP_ACCOUNT_NAMES = {
+  admin: "Admin",
+  investor: "Investor",
+  employee: "Work"
+};
+
+export async function sendOtpEmail(to, code, accountType) {
+  const accountName = OTP_ACCOUNT_NAMES[accountType];
+  const forAccount = accountName ? ` for your ${accountName} account` : "";
+
   return sendMail({
     to,
-    subject: "Biashnet login code",
+    subject: accountName ? `Biashnet ${accountName} account login code` : "Biashnet login code",
     html: `
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
         <h2>Your verification code</h2>
-        <p>Use this code to finish signing in. It expires in 5 minutes.</p>
+        <p>Use this code to finish signing in${forAccount}. It expires in 5 minutes.</p>
         <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">${code}</p>
         <p>If you didn't request this, you can safely ignore this email.</p>
       </div>
     `,
-    text: `Your Biashnet login code is ${code}. It expires in 5 minutes.`
+    text: `Your Biashnet login code${forAccount} is ${code}. It expires in 5 minutes.`
   });
 }

@@ -253,7 +253,7 @@ export const authService = {
     createdAt: Date.now()
   });
 
-  await sendOtpEmail(authUser.email, code);
+  await sendOtpEmail(authUser.email, code, accountType);
 
   return { skipOtp: false, message: "We sent a verification code to your email." };
 },
