@@ -19,7 +19,8 @@ import { logger } from "../utils/logger.js";
 |--------------------------------------------------------------------------
 */
 
-const ANDROID_NOTIFICATION_CHANNEL_ID = "biashnet_default";
+// Must match NOTIFICATION_CHANNEL_ID in the app's src/services/push.js.
+const ANDROID_NOTIFICATION_CHANNEL_ID = "biashnet_alerts";
 
 const DEAD_TOKEN_CODES = [
   "messaging/invalid-registration-token",
@@ -86,7 +87,14 @@ async function pushToUser(userId, { title, message, data }) {
         ),
         android: {
           priority: "high",
-          notification: { channelId: ANDROID_NOTIFICATION_CHANNEL_ID }
+          notification: {
+            channelId: ANDROID_NOTIFICATION_CHANNEL_ID,
+            // Pop-up priority on phones older than Android 8, which ignore channels.
+            priority: "max",
+            visibility: "public",
+            defaultSound: true,
+            defaultVibrateTimings: true
+          }
         }
       })
     )
