@@ -55,7 +55,7 @@ router.get(
   "/",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "ceo", "admin"),
+  requireEmployeeRole("hr", "ceo"),
   reportController.listAll
 );
 
@@ -64,7 +64,7 @@ router.patch(
   "/:reportId/review",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "ceo", "admin"),
+  requireEmployeeRole("hr", "ceo"),
   reportController.review
 );
 

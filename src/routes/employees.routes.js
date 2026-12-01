@@ -51,7 +51,7 @@ router.post(
   "/",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   employeeController.create
 );
 
@@ -60,7 +60,7 @@ router.get(
   "/",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin", "ceo"),
+  requireEmployeeRole("hr", "ceo"),
   employeeController.list
 );
 
@@ -69,7 +69,7 @@ router.patch(
   "/:employeeId/status",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   employeeController.updateStatus
 );
 
@@ -78,7 +78,7 @@ router.patch(
   "/:employeeId/position",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   employeeController.updatePosition
 );
 
@@ -87,7 +87,7 @@ router.patch(
   "/:employeeId/roles",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   employeeController.changeRoles
 );
 

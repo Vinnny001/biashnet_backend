@@ -44,7 +44,7 @@ router.patch(
   "/",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("ceo", "admin"),
+  requireEmployeeRole("ceo"),
   companyInfoController.update
 );
 

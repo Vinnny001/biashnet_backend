@@ -34,7 +34,6 @@ export const EMPLOYEE_ROLE_KEYS = [
   "accountant",
   "techlead",
   "marketing",
-  "admin",
   "logistics"
 ];
 

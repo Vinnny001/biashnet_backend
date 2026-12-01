@@ -37,7 +37,7 @@ router.post(
   "/",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   positionController.create
 );
 
@@ -54,7 +54,7 @@ router.patch(
   "/:positionId",
   requireAuth,
   employeeAuth,
-  requireEmployeeRole("hr", "admin"),
+  requireEmployeeRole("hr"),
   positionController.update
 );
 

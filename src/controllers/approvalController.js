@@ -57,7 +57,7 @@ export const approvalController = {
     if (!applyFn) throw badRequest(`No handler is registered for request type ${request.requestType}.`);
 
     const roles = req.employee.roles || {};
-    const isCeo = roles.ceo === true || roles.admin === true;
+    const isCeo = roles.ceo === true;
     if (request.requiredLevel === "CEO" && !isCeo) {
       throw forbidden(`This request requires ${request.requiredLevel} approval.`);
     }
